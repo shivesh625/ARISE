@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARISE — Level Up In Real Life</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#080b12;--bg2:#0d1220;--bg3:#111827;--bg4:#0a0f1a;
+  --gold:#c9a84c;--gold2:#e8c66d;--glow:rgba(201,168,76,0.12);
+  --border:rgba(201,168,76,0.15);--border2:rgba(201,168,76,0.3);
+  --text:#e8e4d8;--muted:#6b6760;--muted2:#9a9690;
+  --s:#ff6b35;--a:#c9a84c;--b:#7eb8f7;--c:#888;
+  --red:#e85555;--green:#4caf7d;
+}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.5}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:54px;background:rgba(8,11,18,0.95);border-bottom:1px solid var(--border);backdrop-filter:blur(16px)}
+.logo{font-family:'Cinzel',serif;font-size:17px;font-weight:900;color:var(--gold);letter-spacing:4px;cursor:pointer}
+.logo span{color:var(--muted2);font-weight:400;font-size:13px;letter-spacing:1px}
+.nav-tabs{display:flex;gap:2px}
+.nav-tab{background:none;border:none;color:var(--muted);font-family:'Inter',sans-serif;font-size:11px;letter-spacing:1.8px;text-transform:uppercase;padding:6px 14px;cursor:pointer;transition:all .2s;border-radius:3px;white-space:nowrap}
+.nav-tab:hover{color:var(--text)}
+.nav-tab.active{color:var(--gold);background:var(--glow)}
+.nav-right{display:flex;align-items:center;gap:10px}
+#userBtn{background:none;border:1px solid var(--border);color:var(--muted2);font-family:'Inter',sans-serif;font-size:11px;letter-spacing:1px;padding:6px 14px;border-radius:3px;cursor:pointer;transition:all .2s}
+#userBtn:hover{border-color:var(--gold);color:var(--gold)}
+#userBtn.logged-in{background:var(--glow);border-color:var(--gold);color:var(--gold)}
+
+/* PAGES */
+.page{display:none;min-height:calc(100vh - 54px);animation:fadeIn .3s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* =================== HOME =================== */
+.hero{position:relative;padding:64px 24px 48px;text-align:center;overflow:hidden}
+.hero-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(201,168,76,0.06) 0%,transparent 70%);pointer-events:none}
+.hero-badge{display:inline-block;font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;color:var(--gold);border:1px solid var(--border);padding:4px 16px;border-radius:2px;margin-bottom:18px;text-transform:uppercase}
+.hero h1{font-family:'Cinzel',serif;font-size:clamp(26px,5vw,50px);font-weight:900;line-height:1.1;letter-spacing:1px;margin-bottom:14px}
+.hero h1 em{color:var(--gold);font-style:normal;display:block}
+.hero-sub{color:var(--muted2);font-size:14px;max-width:440px;margin:0 auto 28px;line-height:1.7;font-weight:300}
+.hero-stats{display:flex;justify-content:center;gap:40px;margin-bottom:36px}
+.stat{text-align:center}
+.stat-n{font-family:'Cinzel',serif;font-size:20px;color:var(--gold);font-weight:600}
+.stat-l{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-top:2px}
+.search-wrap{display:flex;max-width:500px;margin:0 auto;border:1px solid var(--border);border-radius:5px;overflow:hidden;background:var(--bg2);transition:border-color .2s}
+.search-wrap:focus-within{border-color:var(--gold)}
+.search-wrap input{flex:1;background:none;border:none;padding:12px 16px;color:var(--text);font-family:'Inter',sans-serif;font-size:14px;outline:none}
+.search-wrap input::placeholder{color:var(--muted)}
+.search-wrap button{background:var(--gold);color:#080b12;border:none;padding:12px 20px;font-weight:600;font-size:11px;letter-spacing:1px;cursor:pointer;font-family:'Inter',sans-serif;transition:background .2s}
+.search-wrap button:hover{background:var(--gold2)}
+
+.sec{padding:40px 24px}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.sec-title{font-family:'Cinzel',serif;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;white-space:nowrap}
+.sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+.sec-action{font-size:11px;color:var(--gold);cursor:pointer;letter-spacing:1px;white-space:nowrap;background:none;border:none;font-family:'Inter',sans-serif}
+.sec-action:hover{text-decoration:underline}
+
+.domains{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.domain{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:18px 14px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.domain::before{content:'';position:absolute;inset:0;background:var(--glow);opacity:0;transition:opacity .2s}
+.domain:hover::before{opacity:1}
+.domain:hover{border-color:var(--border2);transform:translateY(-2px)}
+.d-icon{font-size:20px;margin-bottom:8px}
+.d-name{font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px}
+.d-count{font-size:10px;color:var(--muted)}
+.rank-badge{position:absolute;top:8px;right:8px;font-size:8px;font-weight:700;letter-spacing:1px;padding:2px 5px;border-radius:2px}
+.rs{background:rgba(255,107,53,.12);color:var(--s);border:1px solid rgba(255,107,53,.25)}
+.ra{background:rgba(201,168,76,.1);color:var(--a);border:1px solid rgba(201,168,76,.22)}
+.rb{background:rgba(126,184,247,.08);color:var(--b);border:1px solid rgba(126,184,247,.2)}
+
+.topics{display:flex;gap:8px;flex-wrap:wrap}
+.topic{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:5px 13px;font-size:11px;color:var(--muted2);cursor:pointer;transition:all .2s}
+.topic:hover{border-color:var(--gold);color:var(--gold);background:var(--glow)}
+
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:540px){.feat-grid{grid-template-columns:1fr}.nav-tabs .nav-tab{font-size:9px;padding:5px 8px;letter-spacing:1px}}
+.feat-card{background:var(--bg2);border:1px solid var(--border);border-radius:7px;overflow:hidden;cursor:pointer;transition:all .22s}
+.feat-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.feat-card.big{grid-column:1/-1}
+.feat-thumb{height:120px;background:linear-gradient(135deg,var(--bg3),#1a2640);display:flex;align-items:center;justify-content:center;font-size:36px;position:relative}
+.feat-card.big .feat-thumb{height:160px}
+.feat-tag{position:absolute;top:10px;left:10px;font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:var(--gold);color:#080b12;padding:3px 7px;border-radius:2px}
+.feat-body{padding:14px}
+.feat-meta{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.feat-cat{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.feat-dot{width:2px;height:2px;border-radius:50%;background:var(--muted)}
+.feat-time{font-size:10px;color:var(--muted)}
+.feat-title{font-family:'Cinzel',serif;font-size:12px;font-weight:600;line-height:1.4;margin-bottom:5px}
+.feat-desc{font-size:11px;color:var(--muted2);line-height:1.6;font-weight:300}
+
+.paths-scroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.paths-scroll::-webkit-scrollbar{display:none}
+.path-card{min-width:185px;background:var(--bg2);border:1px solid var(--border);border-radius:7px;padding:16px;flex-shrink:0;cursor:pointer;transition:all .2s}
+.path-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.path-n{font-family:'Cinzel',serif;font-size:26px;font-weight:900;color:var(--border);line-height:1;margin-bottom:7px}
+.path-title{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.5px;margin-bottom:5px}
+.path-meta{font-size:10px;color:var(--muted)}
+.path-bar{height:2px;background:var(--bg3);border-radius:1px;margin-top:10px;overflow:hidden}
+.path-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:1px;transition:width .5s}
+
+/* =================== LIBRARY =================== */
+.lib-filters{display:flex;gap:8px;flex-wrap:wrap;padding:20px 24px 0}
+.lib-filter{background:none;border:1px solid var(--border);color:var(--muted2);font-family:'Inter',sans-serif;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:20px;cursor:pointer;transition:all .2s}
+.lib-filter:hover{border-color:var(--gold);color:var(--gold)}
+.lib-filter.active{background:var(--glow);border-color:var(--gold);color:var(--gold)}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;padding:20px 24px}
+.art-card{background:var(--bg2);border:1px solid var(--border);border-radius:7px;padding:18px;cursor:pointer;transition:all .22s;display:flex;flex-direction:column;gap:10px}
+.art-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.art-top{display:flex;align-items:center;justify-content:space-between}
+.art-cat{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.art-title{font-family:'Cinzel',serif;font-size:13px;font-weight:600;line-height:1.4;color:var(--text)}
+.art-desc{font-size:12px;color:var(--muted2);line-height:1.6;font-weight:300;flex:1}
+.art-footer{display:flex;align-items:center;justify-content:space-between}
+.art-time{font-size:10px;color:var(--muted)}
+.read-btn{background:none;border:1px solid var(--border);color:var(--gold);font-family:'Inter',sans-serif;font-size:10px;letter-spacing:1px;padding:5px 12px;border-radius:3px;cursor:pointer;transition:all .2s}
+.read-btn:hover{background:var(--glow);border-color:var(--gold)}
+
+/* =================== ARTICLE =================== */
+#articlePage{padding:32px 24px;max-width:760px;margin:0 auto}
+.art-back{background:none;border:none;color:var(--muted2);font-family:'Inter',sans-serif;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px;margin-bottom:24px;transition:color .2s}
+.art-back:hover{color:var(--gold)}
+.art-header{margin-bottom:32px}
+.art-header-meta{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.art-header h1{font-family:'Cinzel',serif;font-size:clamp(18px,3vw,28px);font-weight:700;line-height:1.3;margin-bottom:10px}
+.art-header-sub{font-size:13px;color:var(--muted2);line-height:1.7;font-weight:300}
+.art-content{font-size:14px;line-height:1.8;color:var(--text)}
+.art-content h2{font-family:'Cinzel',serif;font-size:16px;color:var(--gold);margin:28px 0 12px;letter-spacing:.5px}
+.art-content h3{font-size:14px;font-weight:500;margin:20px 0 8px;color:var(--gold2)}
+.art-content p{margin-bottom:14px;font-weight:300}
+.art-content ul,.art-content ol{padding-left:20px;margin-bottom:14px}
+.art-content li{margin-bottom:6px;font-weight:300;color:var(--muted2)}
+.art-content strong{color:var(--text);font-weight:500}
+.art-content .highlight-box{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:14px 16px;margin:20px 0;font-size:13px}
+.complete-btn{display:flex;align-items:center;gap:8px;margin-top:32px;background:none;border:1px solid var(--gold);color:var(--gold);font-family:'Inter',sans-serif;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 20px;border-radius:4px;cursor:pointer;transition:all .2s}
+.complete-btn:hover{background:var(--glow)}
+.complete-btn.done{background:rgba(76,175,125,.1);border-color:var(--green);color:var(--green)}
+
+/* =================== LEARN =================== */
+#learnPage{display:none;height:calc(100vh - 54px);flex-direction:column}
+#learnPage.active{display:flex}
+.learn-header{padding:16px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.learn-header h2{font-family:'Cinzel',serif;font-size:14px;letter-spacing:2px;color:var(--gold)}
+.learn-header p{font-size:11px;color:var(--muted);margin-top:2px}
+.learn-body{display:flex;flex:1;overflow:hidden}
+.learn-sidebar{width:220px;border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;flex-shrink:0}
+@media(max-width:640px){.learn-sidebar{display:none}}
+.sidebar-head{padding:12px 16px;border-bottom:1px solid var(--border);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.new-chat-btn{background:none;border:1px solid var(--border);color:var(--gold);font-size:9px;letter-spacing:1px;padding:3px 8px;border-radius:2px;cursor:pointer;transition:all .2s}
+.new-chat-btn:hover{background:var(--glow)}
+.session-list{flex:1;overflow-y:auto;padding:8px}
+.session-item{padding:8px 10px;border-radius:4px;cursor:pointer;transition:all .2s;margin-bottom:4px}
+.session-item:hover{background:var(--bg3)}
+.session-item.active{background:var(--glow);border-left:2px solid var(--gold)}
+.session-title{font-size:11px;color:var(--text);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.session-date{font-size:9px;color:var(--muted)}
+.chat-area{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.messages{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:16px}
+.msg{display:flex;gap:12px;max-width:720px}
+.msg.user{flex-direction:row-reverse;align-self:flex-end}
+.msg-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;border:1px solid var(--border)}
+.msg.ai .msg-avatar{background:var(--glow);border-color:var(--gold);font-family:'Cinzel',serif;font-size:10px;color:var(--gold);font-weight:700}
+.msg.user .msg-avatar{background:var(--bg3)}
+.msg-bubble{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;font-size:13px;line-height:1.7;max-width:580px}
+.msg.user .msg-bubble{background:var(--bg3);border-color:var(--border2)}
+.msg-bubble h3{font-family:'Cinzel',serif;font-size:12px;color:var(--gold);margin:12px 0 6px;letter-spacing:.5px}
+.msg-bubble h3:first-child{margin-top:0}
+.msg-bubble p{margin-bottom:8px;color:var(--muted2);font-weight:300}
+.msg-bubble p:last-child{margin-bottom:0}
+.msg-bubble ul{padding-left:16px;margin-bottom:8px}
+.msg-bubble li{color:var(--muted2);margin-bottom:4px;font-weight:300}
+.msg-bubble strong{color:var(--text);font-weight:500}
+.suggestions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.suggest-btn{background:none;border:1px solid var(--border);color:var(--gold);font-family:'Inter',sans-serif;font-size:10px;padding:5px 10px;border-radius:3px;cursor:pointer;transition:all .2s;letter-spacing:.5px}
+.suggest-btn:hover{background:var(--glow);border-color:var(--gold)}
+.typing{display:flex;gap:4px;padding:6px 0;align-items:center}
+.typing span{width:6px;height:6px;background:var(--gold);border-radius:50%;animation:bounce .8s ease-in-out infinite}
+.typing span:nth-child(2){animation-delay:.15s}
+.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+.chat-input-area{padding:16px 24px;border-top:1px solid var(--border);flex-shrink:0}
+.chat-input-wrap{display:flex;gap:10px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:10px 14px;transition:border-color .2s}
+.chat-input-wrap:focus-within{border-color:var(--gold)}
+.chat-input{flex:1;background:none;border:none;color:var(--text);font-family:'Inter',sans-serif;font-size:13px;outline:none;resize:none;line-height:1.5;max-height:100px}
+.chat-input::placeholder{color:var(--muted)}
+.send-btn{background:var(--gold);color:#080b12;border:none;width:32px;height:32px;border-radius:4px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;align-self:flex-end;transition:background .2s}
+.send-btn:hover{background:var(--gold2)}
+.send-btn:disabled{opacity:.4;cursor:not-allowed}
+.learn-hint{text-align:center;padding:40px 24px;color:var(--muted)}
+.learn-hint h3{font-family:'Cinzel',serif;font-size:18px;color:var(--gold);margin-bottom:10px;letter-spacing:1px}
+.learn-hint p{font-size:13px;line-height:1.7;margin-bottom:24px;font-weight:300;max-width:400px;margin-left:auto;margin-right:auto}
+.hint-topics{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:500px;margin:0 auto}
+.hint-topic{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:6px 14px;font-size:11px;color:var(--muted2);cursor:pointer;transition:all .2s}
+.hint-topic:hover{border-color:var(--gold);color:var(--gold)}
+
+/* =================== DIARY =================== */
+#diaryPage{padding:24px}
+.diary-header{margin-bottom:28px}
+.diary-header h1{font-family:'Cinzel',serif;font-size:22px;font-weight:700;margin-bottom:6px}
+.diary-header p{font-size:13px;color:var(--muted2);font-weight:300}
+.rank-display{display:inline-flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--gold);border-radius:4px;padding:6px 14px;margin-top:10px}
+.rank-letter{font-family:'Cinzel',serif;font-size:22px;font-weight:900;color:var(--gold)}
+.rank-label{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+.diary-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:28px}
+.d-stat{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:14px;text-align:center}
+.d-stat-n{font-family:'Cinzel',serif;font-size:22px;color:var(--gold);font-weight:600}
+.d-stat-l{font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:3px}
+.diary-tabs{display:flex;gap:4px;margin-bottom:20px;border-bottom:1px solid var(--border);padding-bottom:0}
+.diary-tab{background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);font-family:'Inter',sans-serif;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:8px 14px;cursor:pointer;transition:all .2s;margin-bottom:-1px}
+.diary-tab:hover{color:var(--text)}
+.diary-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.diary-panel{display:none}
+.diary-panel.active{display:block}
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.skill-card{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:14px;position:relative}
+.skill-name{font-size:12px;font-weight:500;margin-bottom:4px}
+.skill-domain{font-size:10px;color:var(--muted);margin-bottom:8px;letter-spacing:1px;text-transform:uppercase}
+.skill-progress{height:2px;background:var(--bg3);border-radius:1px;overflow:hidden}
+.skill-progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:1px}
+.skill-rank{position:absolute;top:10px;right:10px;font-size:9px;font-weight:700;padding:2px 5px;border-radius:2px}
+.completed-list{display:flex;flex-direction:column;gap:10px}
+.completed-item{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:14px;display:flex;justify-content:space-between;align-items:center}
+.completed-title{font-size:13px;font-weight:400}
+.completed-date{font-size:10px;color:var(--muted)}
+.completed-cat{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold)}
+.sessions-list{display:flex;flex-direction:column;gap:10px}
+.session-card{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:14px;cursor:pointer;transition:all .2s}
+.session-card:hover{border-color:var(--border2)}
+.session-card-title{font-size:13px;margin-bottom:6px}
+.session-card-date{font-size:10px;color:var(--muted);margin-bottom:8px}
+.session-tags{display:flex;gap:6px;flex-wrap:wrap}
+.session-tag{background:var(--glow);border:1px solid var(--border);border-radius:10px;font-size:9px;padding:2px 8px;color:var(--gold)}
+.notes-area{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:14px;color:var(--text);font-family:'Inter',sans-serif;font-size:13px;line-height:1.7;resize:vertical;min-height:200px;outline:none;transition:border-color .2s}
+.notes-area:focus{border-color:var(--gold)}
+.save-note-btn{margin-top:10px;background:none;border:1px solid var(--gold);color:var(--gold);font-family:'Inter',sans-serif;font-size:11px;letter-spacing:1px;padding:8px 18px;border-radius:3px;cursor:pointer;transition:all .2s}
+.save-note-btn:hover{background:var(--glow)}
+.empty-state{text-align:center;padding:40px 20px;color:var(--muted)}
+.empty-state p{font-size:13px;line-height:1.7;max-width:300px;margin:0 auto}
+
+/* =================== AUTH MODAL =================== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:2000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:32px;width:100%;max-width:380px;margin:16px;animation:fadeIn .2s ease}
+.modal h2{font-family:'Cinzel',serif;font-size:18px;font-weight:700;margin-bottom:6px;color:var(--gold)}
+.modal p{font-size:12px;color:var(--muted2);margin-bottom:24px;font-weight:300}
+.modal-tabs{display:flex;gap:0;margin-bottom:24px;border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.modal-tab{flex:1;background:none;border:none;color:var(--muted);font-family:'Inter',sans-serif;font-size:11px;letter-spacing:1px;padding:8px;cursor:pointer;transition:all .2s;text-transform:uppercase}
+.modal-tab.active{background:var(--glow);color:var(--gold)}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.form-group input{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:10px 12px;color:var(--text);font-family:'Inter',sans-serif;font-size:13px;outline:none;transition:border-color .2s}
+.form-group input:focus{border-color:var(--gold)}
+.modal-btn{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#080b12;border:none;padding:11px;border-radius:4px;font-family:'Cinzel',serif;font-size:13px;font-weight:600;letter-spacing:2px;cursor:pointer;transition:opacity .2s;margin-top:6px}
+.modal-btn:hover{opacity:.9}
+.modal-close{position:absolute;top:12px;right:16px;background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer;line-height:1}
+.modal-err{font-size:11px;color:var(--red);margin-bottom:10px;display:none}
+.modal-success{font-size:11px;color:var(--green);margin-bottom:10px;display:none}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--bg2);border:1px solid var(--gold);border-radius:5px;padding:12px 18px;font-size:12px;color:var(--text);z-index:3000;transform:translateY(20px);opacity:0;transition:all .3s;pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* LOADING */
+.loading{display:flex;align-items:center;justify-content:center;padding:60px;color:var(--muted);gap:8px;font-size:13px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="showPage('home')">ARISE <span>· Knowledge</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('home')">Home</button>
+    <button class="nav-tab" onclick="showPage('library')">Library</button>
+    <button class="nav-tab" onclick="showPage('learn')">Learn</button>
+    <button class="nav-tab" onclick="showPage('diary')">Diary</button>
+    <button class="nav-tab" onclick="showPage('paths')">Paths</button>
+  </div>
+  <div class="nav-right">
+    <button id="userBtn" onclick="openAuth()">Sign In</button>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="homePage" class="page active">
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-badge">Knowledge Guild · Free Access</div>
+    <h1>Level Up<em>Every Dimension</em></h1>
+    <p class="hero-sub">The complete knowledge system for fitness, nutrition, habits, and mindset. Evidence-based. AI-powered. Ranked by depth.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-n">20+</div><div class="stat-l">Guides</div></div>
+      <div class="stat"><div class="stat-n">6</div><div class="stat-l">Paths</div></div>
+      <div class="stat"><div class="stat-n">∞</div><div class="stat-l">AI Lessons</div></div>
+    </div>
+    <div class="search-wrap">
+      <input type="text" id="heroSearch" placeholder="Search — progressive overload, sleep, macros..." onkeydown="if(event.key==='Enter')doSearch()">
+      <button onclick="doSearch()">SEARCH</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="sec-title">Knowledge Domains</div><div class="sec-line"></div></div>
+    <div class="domains">
+      <div class="domain" onclick="filterLib('Strength')"><span class="rank-badge rs">S</span><div class="d-icon">🏋️</div><div class="d-name">Strength</div><div class="d-count">5 guides</div></div>
+      <div class="domain" onclick="filterLib('Nutrition')"><span class="rank-badge rs">S</span><div class="d-icon">🥩</div><div class="d-name">Nutrition</div><div class="d-count">4 guides</div></div>
+      <div class="domain" onclick="filterLib('Habits')"><span class="rank-badge ra">A</span><div class="d-icon">⚡</div><div class="d-name">Habits</div><div class="d-count">3 guides</div></div>
+      <div class="domain" onclick="filterLib('Mindset')"><span class="rank-badge ra">A</span><div class="d-icon">🧠</div><div class="d-name">Mindset</div><div class="d-count">3 guides</div></div>
+      <div class="domain" onclick="filterLib('Sleep')"><span class="rank-badge rb">B</span><div class="d-icon">😴</div><div class="d-name">Sleep</div><div class="d-count">2 guides</div></div>
+      <div class="domain" onclick="filterLib('Cardio')"><span class="rank-badge rb">B</span><div class="d-icon">🏃</div><div class="d-name">Cardio</div><div class="d-count">2 guides</div></div>
+      <div class="domain" onclick="filterLib('Productivity')"><span class="rank-badge ra">A</span><div class="d-icon">📈</div><div class="d-name">Productivity</div><div class="d-count">2 guides</div></div>
+      <div class="domain" onclick="filterLib('Recovery')"><span class="rank-badge rb">B</span><div class="d-icon">🧘</div><div class="d-name">Recovery</div><div class="d-count">2 guides</div></div>
+    </div>
+  </div>
+
+  <div class="sec" style="padding-top:0">
+    <div class="sec-head"><div class="sec-title">Popular Topics</div><div class="sec-line"></div></div>
+    <div class="topics">
+      <div class="topic" onclick="quickLearn('Progressive Overload')">Progressive Overload</div>
+      <div class="topic" onclick="quickLearn('Caloric Deficit')">Caloric Deficit</div>
+      <div class="topic" onclick="quickLearn('Protein Intake')">Protein Intake</div>
+      <div class="topic" onclick="quickLearn('Sleep Optimization')">Sleep Optimization</div>
+      <div class="topic" onclick="quickLearn('Dopamine Reset')">Dopamine Reset</div>
+      <div class="topic" onclick="quickLearn('Hypertrophy Science')">Hypertrophy</div>
+      <div class="topic" onclick="quickLearn('Creatine')">Creatine</div>
+      <div class="topic" onclick="quickLearn('Cold Exposure')">Cold Exposure</div>
+      <div class="topic" onclick="quickLearn('Atomic Habits summary')">Atomic Habits</div>
+      <div class="topic" onclick="quickLearn('Deep Work by Cal Newport')">Deep Work</div>
+      <div class="topic" onclick="quickLearn('VO2 Max training')">VO2 Max</div>
+      <div class="topic" onclick="quickLearn('Gut Health basics')">Gut Health</div>
+    </div>
+  </div>
+
+  <div class="sec" style="padding-top:0">
+    <div class="sec-head"><div class="sec-title">Featured Guides</div><div class="sec-line"></div><button class="sec-action" onclick="showPage('library')">View All →</button></div>
+    <div class="feat-grid">
+      <div class="feat-card big" onclick="openArticle(0)">
+        <div class="feat-thumb">💪<span class="feat-tag">S-RANK</span></div>
+        <div class="feat-body">
+          <div class="feat-meta"><span class="feat-cat">Strength</span><span class="feat-dot"></span><span class="feat-time">12 min read</span></div>
+          <div class="feat-title">The Complete Progressive Overload System</div>
+          <div class="feat-desc">How to add weight, reps, and volume intelligently so you never plateau. Covers double progression, RPE, and when to deload.</div>
+        </div>
+      </div>
+      <div class="feat-card" onclick="openArticle(4)">
+        <div class="feat-thumb" style="font-size:28px">🥩</div>
+        <div class="feat-body">
+          <div class="feat-meta"><span class="feat-cat">Nutrition</span><span class="feat-dot"></span><span class="feat-time">8 min</span></div>
+          <div class="feat-title">Protein: How Much You Actually Need</div>
+          <div class="feat-desc">The science behind protein targets, timing, and sources.</div>
+        </div>
+      </div>
+      <div class="feat-card" onclick="openArticle(9)">
+        <div class="feat-thumb" style="font-size:28px">⚡</div>
+        <div class="feat-body">
+          <div class="feat-meta"><span class="feat-cat">Habits</span><span class="feat-dot"></span><span class="feat-time">6 min</span></div>
+          <div class="feat-title">Identity-Based Habit Change</div>
+          <div class="feat-desc">Why "I am" beats "I want to" — rewire your self-image.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" style="padding-top:0">
+    <div class="sec-head"><div class="sec-title">Learning Paths</div><div class="sec-line"></div><button class="sec-action" onclick="showPage('paths')">View All →</button></div>
+    <div class="paths-scroll">
+      <div class="path-card" onclick="showPage('paths')"><div class="path-n">01</div><div class="path-title">Beginner Lifter</div><div class="path-meta">8 modules · 2 hrs</div><div class="path-bar"><div class="path-fill" style="width:0%"></div></div></div>
+      <div class="path-card" onclick="showPage('paths')"><div class="path-n">02</div><div class="path-title">Cut & Shred</div><div class="path-meta">6 modules · 1.5 hrs</div><div class="path-bar"><div class="path-fill" style="width:0%"></div></div></div>
+      <div class="path-card" onclick="showPage('paths')"><div class="path-n">03</div><div class="path-title">Bulk Intelligently</div><div class="path-meta">7 modules · 1.8 hrs</div><div class="path-bar"><div class="path-fill" style="width:0%"></div></div></div>
+      <div class="path-card" onclick="showPage('paths')"><div class="path-n">04</div><div class="path-title">Habit OS</div><div class="path-meta">5 modules · 1.2 hrs</div><div class="path-bar"><div class="path-fill" style="width:0%"></div></div></div>
+      <div class="path-card" onclick="showPage('paths')"><div class="path-n">05</div><div class="path-title">Peak Performance</div><div class="path-meta">10 modules · 3 hrs</div><div class="path-bar"><div class="path-fill" style="width:0%"></div></div></div>
+      <div class="path-card" onclick="showPage('paths')"><div class="path-n">06</div><div class="path-title">Sleep Mastery</div><div class="path-meta">4 modules · 1 hr</div><div class="path-bar"><div class="path-fill" style="width:0%"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- LIBRARY PAGE -->
+<div id="libraryPage" class="page">
+  <div class="lib-filters" id="libFilters">
+    <button class="lib-filter active" onclick="filterLib('All')">All</button>
+    <button class="lib-filter" onclick="filterLib('Strength')">Strength</button>
+    <button class="lib-filter" onclick="filterLib('Nutrition')">Nutrition</button>
+    <button class="lib-filter" onclick="filterLib('Habits')">Habits</button>
+    <button class="lib-filter" onclick="filterLib('Mindset')">Mindset</button>
+    <button class="lib-filter" onclick="filterLib('Sleep')">Sleep</button>
+    <button class="lib-filter" onclick="filterLib('Cardio')">Cardio</button>
+    <button class="lib-filter" onclick="filterLib('Productivity')">Productivity</button>
+    <button class="lib-filter" onclick="filterLib('Recovery')">Recovery</button>
+  </div>
+  <div class="lib-grid" id="libGrid"></div>
+</div>
+
+<!-- ARTICLE PAGE -->
+<div id="articlePage" class="page">
+  <button class="art-back" onclick="history.back(); showPage('library')">← Back to Library</button>
+  <div id="articleContent"></div>
+</div>
+
+<!-- LEARN PAGE -->
+<div id="learnPage" class="page">
+  <div class="learn-header">
+    <div><h2>AI TUTOR</h2><p>Ask anything. Learn everything.</p></div>
+    <div style="font-size:11px;color:var(--muted)">Powered by Gemini</div>
+  </div>
+  <div class="learn-body">
+    <div class="learn-sidebar">
+      <div class="sidebar-head">Sessions <button class="new-chat-btn" onclick="newChat()">+ New</button></div>
+      <div class="session-list" id="sessionList"></div>
+    </div>
+    <div class="chat-area">
+      <div class="messages" id="messages">
+        <div class="learn-hint">
+          <h3>What do you want to learn?</h3>
+          <p>Ask me anything — fitness, nutrition, habits, science, philosophy, business, history. I'll teach it with depth and clarity.</p>
+          <div class="hint-topics">
+            <div class="hint-topic" onclick="quickLearn('How does hypertrophy actually work?')">How does hypertrophy work?</div>
+            <div class="hint-topic" onclick="quickLearn('Explain creatine — what it does and how to take it')">Explain creatine</div>
+            <div class="hint-topic" onclick="quickLearn('Teach me stoicism')">Teach me stoicism</div>
+            <div class="hint-topic" onclick="quickLearn('How does dopamine work in the brain?')">Dopamine explained</div>
+            <div class="hint-topic" onclick="quickLearn('What is progressive overload?')">Progressive overload</div>
+            <div class="hint-topic" onclick="quickLearn('How to build discipline?')">Building discipline</div>
+          </div>
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <div class="chat-input-wrap">
+          <textarea class="chat-input" id="chatInput" placeholder="Ask anything you want to learn..." rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}" oninput="autoResize(this)"></textarea>
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()">↑</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIARY PAGE -->
+<div id="diaryPage" class="page">
+  <div class="diary-header">
+    <h1>Your Diary</h1>
+    <p>Track your knowledge, skills, and growth.</p>
+    <div class="rank-display"><span class="rank-letter" id="userRank">E</span><div><div style="font-size:11px;color:var(--text)">Knowledge Rank</div><div class="rank-label" id="rankLabel">Initiate</div></div></div>
+  </div>
+  <div class="diary-stats">
+    <div class="d-stat"><div class="d-stat-n" id="dGuides">0</div><div class="d-stat-l">Guides Read</div></div>
+    <div class="d-stat"><div class="d-stat-n" id="dSessions">0</div><div class="d-stat-l">AI Sessions</div></div>
+    <div class="d-stat"><div class="d-stat-n" id="dSkills">0</div><div class="d-stat-l">Skills</div></div>
+    <div class="d-stat"><div class="d-stat-n" id="dStreak">0</div><div class="d-stat-l">Day Streak</div></div>
+  </div>
+  <div class="diary-tabs">
+    <button class="diary-tab active" onclick="switchDiaryTab('skills')">Skill Tree</button>
+    <button class="diary-tab" onclick="switchDiaryTab('completed')">Completed</button>
+    <button class="diary-tab" onclick="switchDiaryTab('sessions')">Sessions</button>
+    <button class="diary-tab" onclick="switchDiaryTab('notes')">Notes</button>
+  </div>
+  <div id="skillsPanel" class="diary-panel active">
+    <div class="skill-grid" id="skillGrid"></div>
+  </div>
+  <div id="completedPanel" class="diary-panel">
+    <div class="completed-list" id="completedList"></div>
+  </div>
+  <div id="sessionsPanel" class="diary-panel">
+    <div class="sessions-list" id="sessionCards"></div>
+  </div>
+  <div id="notesPanel" class="diary-panel">
+    <textarea class="notes-area" id="notesArea" placeholder="Write your thoughts, reflections, key lessons learned..."></textarea>
+    <button class="save-note-btn" onclick="saveNotes()">Save Notes</button>
+  </div>
+</div>
+
+<!-- PATHS PAGE -->
+<div id="pathsPage" class="page">
+  <div class="sec">
+    <div class="sec-head"><div class="sec-title">Learning Paths</div><div class="sec-line"></div></div>
+    <div id="pathsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px"></div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal" style="position:relative">
+    <button class="modal-close" onclick="closeAuth()">×</button>
+    <h2>ARISE</h2>
+    <p>Sign in to save your progress, diary, and AI sessions.</p>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchAuthTab('login')">Sign In</button>
+      <button class="modal-tab" onclick="switchAuthTab('signup')">Sign Up</button>
+    </div>
+    <div id="authErr" class="modal-err"></div>
+    <div id="authSuccess" class="modal-success"></div>
+    <div class="form-group"><label>Email</label><input type="email" id="authEmail" placeholder="you@example.com"></div>
+    <div class="form-group"><label>Password</label><input type="password" id="authPassword" placeholder="••••••••"></div>
+    <button class="modal-btn" onclick="doAuth()" id="authBtn">ENTER</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FIREBASE + APP SCRIPTS -->
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getFirestore, doc, setDoc, getDoc, collection, addDoc, getDocs, query, where, orderBy, serverTimestamp, updateDoc, arrayUnion } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+// ============================================================
+// 🔧 PASTE YOUR FIREBASE CONFIG HERE
+// ============================================================
+const firebaseConfig = {
+  apiKey: "AIzaSyAy6RjF6NiGQXZfe3BziPsUWXGgt4d2g74",
+  authDomain: "arise-86bbc.firebaseapp.com",
+  projectId: "arise-86bbc",
+  storageBucket: "arise-86bbc.firebasestorage.app",
+  messagingSenderId: "895115289555",
+  appId: "1:895115289555:web:2b4424315c63dc585d8526",
+  measurementId: "G-SJKJWJ9P5V"
+};
+// ============================================================
+// 🔧 PASTE YOUR GEMINI API KEY HERE
+// ============================================================
+const GEMINI_KEY = "AQ.Ab8RN6KNgtMRexNa_L2WfnEY57knfmcI17EX0jIpWZYOfenQKw";
+// ============================================================
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// ============================================================
+// ARTICLES DATA
+// ============================================================
+const ARTICLES = [
+  {
+    id:0,cat:'Strength',rank:'S',title:'The Complete Progressive Overload System',time:'12 min',emoji:'💪',
+    desc:'How to add weight, reps, and volume intelligently so you never plateau.',
+    content:`<h2>🎯 What Is Progressive Overload?</h2>
+<p>Progressive overload is the single most important principle in strength training. It means <strong>consistently increasing the demands placed on your muscles over time</strong>. Without it, your body has no reason to adapt — and you stop growing.</p>
+<p>Your muscles are extraordinarily adaptive. Expose them to a stimulus they can handle, and they'll maintain. Expose them to something slightly beyond their current capacity, and they'll grow. This is why beginners make rapid progress — every session is genuinely harder than before.</p>
+<div class="highlight-box">The fundamental rule: <strong>each week, you should be doing more than last week</strong> — more weight, more reps, or more total volume.</div>
+<h2>💡 The 3 Ways to Progressively Overload</h2>
+<h3>1. Add Weight (Load Progression)</h3>
+<p>The most obvious method. Once you can complete all target reps with good form, add weight. For beginners: add 2.5kg per session on upper body, 5kg on lower body. Intermediates: aim for weekly progression.</p>
+<h3>2. Add Reps (Volume Progression)</h3>
+<p>If you're doing 3×8, try to reach 3×10 before adding weight. This is called <strong>double progression</strong> and is highly effective for intermediate lifters. Work within a rep range (e.g. 8-12) and add weight only when you hit the top of the range on all sets.</p>
+<h3>3. Add Sets (Volume Overload)</h3>
+<p>Going from 3 sets to 4 sets per exercise, or adding an extra workout day, increases total weekly volume. This drives hypertrophy effectively but needs careful recovery management.</p>
+<h2>⚡ RPE — Training by Feel</h2>
+<p><strong>RPE (Rate of Perceived Exertion)</strong> is a 1-10 scale where 10 = absolute failure. Training at RPE 7-8 means you have 2-3 reps left in the tank. This is the sweet spot for most working sets — hard enough to drive adaptation, not so hard you destroy recovery.</p>
+<p>RPE-based training is more intelligent than rigid percentages because it accounts for daily variation. Some days you're stronger. Use it.</p>
+<h2>❌ Common Mistakes</h2>
+<ul>
+<li><strong>Ego loading:</strong> Adding weight before you're ready, breaking form to lift more</li>
+<li><strong>Ignoring deloads:</strong> Fatigue accumulates. Every 4-8 weeks, drop volume by 40% for one week</li>
+<li><strong>Changing exercises too often:</strong> You can't track progress if the movement keeps changing</li>
+<li><strong>Neglecting sleep and nutrition:</strong> You can't overload your recovery capacity</li>
+</ul>
+<h2>📚 Go Deeper</h2>
+<ul><li>Study RPE and RIR (Reps in Reserve) systems</li><li>Learn periodization: linear, undulating, and block</li><li>Read RP Strength's free hypertrophy guide</li></ul>`
+  },
+  {
+    id:1,cat:'Strength',rank:'S',title:'Hypertrophy Science: How Muscles Actually Grow',time:'10 min',emoji:'🔬',
+    desc:'The cellular mechanisms behind muscle growth and how to maximise them.',
+    content:`<h2>🎯 The Mechanism of Muscle Growth</h2>
+<p>Hypertrophy is the increase in muscle fibre size. When you lift weights, you create microscopic damage to muscle fibres. Your body repairs them <strong>thicker and stronger</strong> than before — but only if you provide adequate nutrition and recovery.</p>
+<p>There are three primary drivers of hypertrophy: <strong>mechanical tension</strong>, <strong>metabolic stress</strong>, and <strong>muscle damage</strong>. Research increasingly points to mechanical tension as the dominant driver.</p>
+<div class="highlight-box"><strong>Mechanical tension</strong> = the force placed on a muscle across its range of motion, especially under load at full stretch. This is why deep squats and full ROM exercises beat partial reps.</div>
+<h2>💡 The Key Variables</h2>
+<h3>Volume</h3>
+<p>Total weekly sets per muscle group is the primary driver of hypertrophy. For most people: <strong>10-20 sets per muscle per week</strong>. Beginners can grow on 6-8 sets. Advanced lifters may need 20+. Start conservatively and add volume gradually.</p>
+<h3>Intensity</h3>
+<p>Training in the 6-30 rep range all drives hypertrophy, as long as you're close to failure (RPE 8+). The old "8-12 for hypertrophy" rule is too narrow. High reps with a light weight to near-failure works just as well as moderate weight for moderate reps.</p>
+<h3>Frequency</h3>
+<p>Most research shows training each muscle group <strong>2x per week</strong> is superior to 1x. This is why full-body and upper/lower splits often outperform traditional bro splits for hypertrophy.</p>
+<h2>⚡ Practical Application</h2>
+<ul>
+<li>Train each muscle 2x/week minimum</li>
+<li>Use full range of motion — stretch position matters</li>
+<li>Go close to failure on working sets (leave 1-2 reps in the tank)</li>
+<li>Prioritise compound movements, add isolation work on top</li>
+<li>Eat enough protein (1.6–2.2g/kg bodyweight) and maintain a slight caloric surplus</li>
+</ul>
+<h2>❌ Common Mistakes</h2>
+<ul>
+<li>Stopping too far from failure — most people never actually train hard enough</li>
+<li>Not enough volume — 3 sets twice a week won't cut it past beginner stage</li>
+<li>Ignoring the stretch — partial reps rob you of growth stimulus</li>
+<li>Changing programs every 4 weeks — consistency beats novelty</li>
+</ul>`
+  },
+  {
+    id:2,cat:'Strength',rank:'A',title:'How to Structure a Training Week',time:'8 min',emoji:'📅',
+    desc:'PPL, upper/lower, full body — which split is right for you and how to set it up.',
+    content:`<h2>🎯 The Best Split Is the One You'll Follow</h2>
+<p>Training splits are frameworks, not rules. The "best" split depends entirely on how many days you can train consistently. Consistency beats optimisation every time.</p>
+<h2>💡 The Main Splits Explained</h2>
+<h3>Full Body (3 days/week)</h3>
+<p>Best for beginners and anyone with a tight schedule. Each session hits all major muscle groups. High frequency per muscle group. Example: Monday/Wednesday/Friday. <strong>Recommended for 0-1 year experience.</strong></p>
+<h3>Upper / Lower (4 days/week)</h3>
+<p>Excellent balance of frequency and volume. Upper days hit chest, back, shoulders, arms. Lower days hit quads, hamstrings, glutes, calves. Each muscle trained 2x/week. <strong>Best overall split for intermediate lifters.</strong></p>
+<h3>Push / Pull / Legs (6 days/week)</h3>
+<p>Push = chest, shoulders, triceps. Pull = back, biceps. Legs = quads, hamstrings, glutes. Run it twice per week for 2x frequency. Only suitable if you can train 6 consistent days.</p>
+<h2>⚡ How to Set Up Your Week</h2>
+<ul>
+<li>Place hardest sessions when you have the most energy</li>
+<li>Never train the same muscle group on consecutive days</li>
+<li>Include at least 1-2 rest days per week</li>
+<li>Deload every 4-8 weeks by reducing volume by 40%</li>
+</ul>
+<h2>❌ Common Mistakes</h2>
+<ul>
+<li>Choosing a 6-day split when you can only manage 4 days</li>
+<li>No rest days — recovery is when muscles grow</li>
+<li>Skipping leg day — legs are half your body</li>
+</ul>`
+  },
+  {
+    id:3,cat:'Strength',rank:'A',title:'Deloading: When and How to Back Off',time:'5 min',emoji:'🔄',
+    desc:'Why planned rest makes you stronger, and how to deload without losing progress.',
+    content:`<h2>🎯 What Is a Deload?</h2>
+<p>A deload is a planned reduction in training volume and/or intensity, typically lasting one week. It allows accumulated fatigue to dissipate, revealing the fitness underneath.</p>
+<p>Think of it this way: fitness is built during training, but <strong>expressed during recovery</strong>. If you're always pushing, fatigue masks your true strength level.</p>
+<h2>💡 Signs You Need a Deload</h2>
+<ul>
+<li>Persistent joint pain or soreness that doesn't go away overnight</li>
+<li>Performance stalling or declining despite good sleep and nutrition</li>
+<li>Low motivation, dreading sessions that used to excite you</li>
+<li>Poor sleep quality despite training hard</li>
+<li>Irritability and mood changes</li>
+</ul>
+<h2>⚡ How to Deload</h2>
+<p><strong>Volume deload:</strong> Keep weight the same, cut sets by 40-50%. If you normally do 4 sets, do 2. This is the most common approach.</p>
+<p><strong>Intensity deload:</strong> Keep volume the same, reduce weight to ~60-70% of normal. Good for practising form.</p>
+<p><strong>Full rest week:</strong> Take the week off completely. Perfectly valid for highly trained lifters or after a particularly brutal training block.</p>
+<h2>❌ Common Mistakes</h2>
+<ul>
+<li>Never deloading — grinding into overtraining</li>
+<li>Deloading too frequently — if you deload every 2 weeks, your program is too intense</li>
+<li>Thinking deloads mean no training — light, technical sessions are ideal</li>
+</ul>`
+  },
+  {
+    id:4,cat:'Nutrition',rank:'S',title:'Protein: How Much You Actually Need',time:'8 min',emoji:'🥩',
+    desc:'The science behind protein targets, timing, and sources — simplified.',
+    content:`<h2>🎯 The Core Number</h2>
+<p>Current evidence consistently supports <strong>1.6–2.2g of protein per kilogram of bodyweight per day</strong> for maximising muscle growth and retention. For a 70kg person, that's 112–154g daily.</p>
+<p>Higher protein (up to 3g/kg) shows no additional muscle benefit but may help with satiety during a cut. The upper range (2.2g/kg) is a safe, practical target that covers most people.</p>
+<div class="highlight-box">Simple rule: <strong>aim for 2g per kg of bodyweight</strong>. 70kg = 140g protein per day.</div>
+<h2>💡 Best Protein Sources Ranked</h2>
+<h3>Tier 1 — Complete proteins with high leucine content</h3>
+<ul>
+<li><strong>Chicken breast</strong> — 31g per 100g, cheap, versatile</li>
+<li><strong>Eggs</strong> — 6g per egg, highest biological value of any whole food</li>
+<li><strong>Greek yoghurt</strong> — 10g per 100g, great for snacks</li>
+<li><strong>Cottage cheese</strong> — 11g per 100g, slow-digesting casein</li>
+<li><strong>Whey protein</strong> — 25g per scoop, fast-digesting, ideal post-workout</li>
+</ul>
+<h3>Tier 2 — Good sources, slightly lower quality</h3>
+<ul>
+<li>Fish, beef, pork, legumes, tofu, tempeh</li>
+</ul>
+<h2>⚡ Does Protein Timing Matter?</h2>
+<p>Less than once thought. The "anabolic window" of 30 minutes post-workout is mostly myth. What matters more: <strong>total daily protein</strong>. That said, spreading intake across 3-5 meals with 30-40g per serving maximises muscle protein synthesis throughout the day.</p>
+<h2>❌ Common Mistakes</h2>
+<ul>
+<li>Eating 80% of protein in one meal — spread it out</li>
+<li>Relying entirely on supplements — whole foods first</li>
+<li>Ignoring protein while cutting — this is when it matters most</li>
+<li>Thinking plant proteins are useless — they work, just eat more of them</li>
+</ul>`
+  },
+  {
+    id:5,cat:'Nutrition',rank:'S',title:'Caloric Deficit: The Only Way to Lose Fat',time:'9 min',emoji:'🔥',
+    desc:'Understanding energy balance, deficit size, and how to cut without losing muscle.',
+    content:`<h2>🎯 The Fundamental Law</h2>
+<p>Fat loss comes down to one equation: <strong>calories in vs calories out</strong>. Eat less than you burn, and your body uses stored fat for energy. No diet "hack" overrides this. Low carb, intermittent fasting, keto — they work because they help people eat less, not through metabolic magic.</p>
+<div class="highlight-box">1kg of fat = approximately 7,700 calories. A 500 calorie daily deficit = roughly 0.5kg of fat loss per week.</div>
+<h2>💡 Finding Your Calories</h2>
+<h3>Step 1: Calculate TDEE</h3>
+<p>Total Daily Energy Expenditure = your maintenance calories. Use an online TDEE calculator. Input: weight, height, age, activity level. This gives you maintenance.</p>
+<h3>Step 2: Create a Deficit</h3>
+<ul>
+<li><strong>Moderate cut:</strong> -300 to -500 calories. Best for preserving muscle. Lose 0.3-0.5kg/week.</li>
+<li><strong>Aggressive cut:</strong> -700 to -1000 calories. Higher muscle loss risk. Use only if time-constrained.</li>
+<li><strong>Mini cut:</strong> -200 calories. Barely noticeable, sustainable long-term.</li>
+</ul>
+<h2>⚡ How to Preserve Muscle While Cutting</h2>
+<ul>
+<li>Keep protein high — 2.2g/kg minimum when in a deficit</li>
+<li>Keep lifting heavy — your body needs a reason to keep muscle</li>
+<li>Don't cut too aggressively — bigger deficits = more muscle loss</li>
+<li>Sleep 7-9 hours — GH is released during sleep and preserves muscle</li>
+</ul>
+<h2>❌ Common Mistakes</h2>
+<ul>
+<li>Cutting too hard too fast — crash diets cause muscle loss and metabolic adaptation</li>
+<li>Not tracking food — people wildly underestimate portions</li>
+<li>Cutting cardio instead of food — you can't out-train a bad diet</li>
+<li>Stopping lifting — the gym is non-negotiable during a cut</li>
+</ul>`
+  },
+  {
+    id:6,cat:'Nutrition',rank:'A',title:'Creatine: The Complete Guide',time:'7 min',emoji:'⚗️',
+    desc:'Everything about the most well-researched supplement in existence.',
+    content:`<h2>🎯 What Is Creatine?</h2>
+<p>Creatine is a naturally occurring compound stored in your muscles as phosphocreatine. It's the most researched supplement in sports science with an overwhelming safety record. It <strong>directly fuels high-intensity efforts</strong> lasting 1-10 seconds.</p>
+<p>When you do a heavy squat set or a sprint, your body burns ATP. Phosphocreatine rapidly regenerates ATP, letting you do more reps before fatigue. Over time, this means more training volume, which means more muscle.</p>
+<h2>💡 The Evidence</h2>
+<ul>
+<li>~8-14% increase in strength and power output</li>
+<li>5-15% increase in lean muscle mass over 4-12 weeks of training</li>
+<li>Improved cognitive function (your brain uses creatine too)</li>
+<li>Safe for long-term use — studied for 30+ years with no adverse effects in healthy individuals</li>
+</ul>
+<h2>⚡ How to Take It</h2>
+<p><strong>Dose:</strong> 3-5g daily. That's it. No loading phase required (it just saturates muscles faster — by 1 week instead of 4 weeks).</p>
+<p><strong>Timing:</strong> Doesn't matter. Take it whenever is convenient — morning, post-workout, with food.</p>
+<p><strong>Form:</strong> Creatine monohydrate. Don't pay for creatine HCl, ethyl ester, or other fancy forms — monohydrate is the most studied and cheapest.</p>
+<p><strong>Weight gain:</strong> You'll gain 0.5-2kg in the first week from water retention inside muscle cells. This is not fat. It's normal.</p>
+<h2>❌ Common Myths</h2>
+<ul>
+<li>"Creatine damages kidneys" — false, only a concern for pre-existing kidney disease</li>
+<li>"You need to cycle it" — no evidence for this</li>
+<li>"Loading phase is necessary" — it just speeds up saturation by a few weeks</li>
+<li>"More is better" — 5g is the ceiling of benefit</li>
+</ul>`
+  },
+  {
+    id:7,cat:'Nutrition',rank:'A',title:'Intermittent Fasting: What the Science Says',time:'7 min',emoji:'⏰',
+    desc:'The honest truth about IF — what it does, what it does not do, and who it helps.',
+    content:`<h2>🎯 What Is IF?</h2>
+<p>Intermittent fasting is an eating pattern, not a diet. It restricts <strong>when</strong> you eat, not necessarily what. The most popular protocol: 16:8 — fast for 16 hours, eat within an 8-hour window.</p>
+<h2>💡 What It Actually Does</h2>
+<p>IF works for fat loss because it <strong>reduces total caloric intake</strong> by limiting eating opportunity. It's not metabolically magical. A person eating 2000 calories in a 16:8 window loses the same fat as someone eating 2000 calories across 6 meals.</p>
+<p>Where IF genuinely helps: <strong>appetite control</strong>. Many people find they eat less naturally when skipping breakfast. If that's you, IF is a powerful tool.</p>
+<h2>⚡ Protocols</h2>
+<ul>
+<li><strong>16:8</strong> — Most popular. Skip breakfast, eat 12pm–8pm.</li>
+<li><strong>18:6</strong> — More aggressive. Eat 2pm–8pm.</li>
+<li><strong>5:2</strong> — Eat normally 5 days, restrict to 500-600 calories 2 days.</li>
+<li><strong>OMAD</strong> — One meal a day. Extreme. Not recommended for muscle building.</li>
+</ul>
+<h2>❌ Who Should Avoid IF</h2>
+<ul>
+<li>Anyone with a history of disordered eating</li>
+<li>People who need to maximise muscle growth (frequent protein feedings matter here)</li>
+<li>Those with blood sugar regulation issues</li>
+<li>Anyone who becomes irritable, unfocused, or binge-eats after long fasts</li>
+</ul>`
+  },
+  {
+    id:8,cat:'Habits',rank:'S',title:'The Habit Loop: How Habits Are Built and Broken',time:'8 min',emoji:'🔄',
+    desc:'The neuroscience of habit formation and how to engineer behaviour change.',
+    content:`<h2>🎯 The Habit Loop</h2>
+<p>Every habit follows a three-part loop: <strong>Cue → Routine → Reward</strong>. Understanding this loop lets you build habits deliberately rather than forming them by accident.</p>
+<p>Your brain is constantly looking for ways to save energy. When a behaviour produces a reward, the brain marks the preceding cue as worth remembering. Over time, the cue alone triggers an automatic craving for the routine. This is how habits form without your conscious involvement.</p>
+<div class="highlight-box"><strong>Cue</strong> (trigger) → <strong>Craving</strong> (motivation) → <strong>Routine</strong> (behaviour) → <strong>Reward</strong> (dopamine hit)</div>
+<h2>💡 Building New Habits</h2>
+<h3>Make the cue obvious</h3>
+<p>Don't rely on motivation. Use <strong>implementation intentions</strong>: "I will [behaviour] at [time] in [location]." Put your gym bag at the door. Leave your book on the pillow. Design your environment to make the right choice automatic.</p>
+<h3>Make it attractive</h3>
+<p><strong>Temptation bundling:</strong> pair a habit you need to do with something you want to do. Only listen to your favourite podcast while running. Only watch Netflix while stretching.</p>
+<h3>Make it easy</h3>
+<p>Reduce friction. Sleep in your gym clothes. Prep meals Sunday. The harder the behaviour, the more willpower required — and willpower is finite.</p>
+<h3>Make it satisfying</h3>
+<p>Immediate rewards beat delayed ones. Use a habit tracker — the visual streak creates its own reward. "Don't break the chain" is remarkably powerful.</p>
+<h2>❌ Breaking Bad Habits</h2>
+<p>Invert every law: make the cue invisible, make it unattractive, make it difficult, make it unsatisfying. Delete the app. Move junk food out of the house. Use a website blocker.</p>`
+  },
+  {
+    id:9,cat:'Habits',rank:'A',title:'Identity-Based Habit Change',time:'6 min',emoji:'🪞',
+    desc:'Why "I am" beats "I want to" — and how to rewire your self-image to make habits stick.',
+    content:`<h2>🎯 The Identity Shift</h2>
+<p>Most people start habits by focusing on outcomes: "I want to lose 10kg" or "I want to read more." James Clear argues in Atomic Habits that this is backwards. <strong>The most effective change starts with identity</strong>, not outcomes.</p>
+<p>Every action you take is a vote for the type of person you want to become. Read one page: vote for "I am a reader." Go to the gym: vote for "I am someone who takes care of their body." The goal isn't to run a marathon — it's to become a runner.</p>
+<div class="highlight-box">Outcome-based: "I want to get fit." Identity-based: "<strong>I am someone who never misses a workout.</strong>"</div>
+<h2>💡 How to Apply This</h2>
+<p><strong>Step 1: Decide who you want to be.</strong> Not what you want to achieve — who you want to become. "I am a disciplined person." "I am someone who eats to fuel performance."</p>
+<p><strong>Step 2: Cast votes for that identity.</strong> Small, consistent actions that are consistent with that identity. You don't need to be perfect. You need to be consistent enough that the evidence accumulates.</p>
+<p><strong>Step 3: Let the identity drive behaviour.</strong> When faced with a choice, ask: "What would a disciplined person do here?" Not "do I feel like it?" — feelings are unreliable. Identity is stable.</p>
+<h2>❌ Common Mistakes</h2>
+<ul>
+<li>Focusing on outcomes, not systems — goals are destinations, systems are how you travel</li>
+<li>Relying on motivation — it comes and goes; identity persists</li>
+<li>All-or-nothing thinking — missing once is an accident, missing twice is starting a new habit</li>
+</ul>`
+  },
+  {
+    id:10,cat:'Habits',rank:'A',title:'The 2-Minute Rule and Starting Small',time:'5 min',emoji:'⏱️',
+    desc:'How to make any habit unstoppable by making it tiny first.',
+    content:`<h2>🎯 The Principle</h2>
+<p>The hardest part of any habit is starting. The 2-Minute Rule says: <strong>when you start a new habit, it should take less than 2 minutes to do</strong>. The goal is to make showing up automatic — the details come later.</p>
+<p>"Read before bed" → "Read one page." "Go to the gym" → "Put on my gym clothes." "Meditate" → "Sit quietly for 2 minutes." The actions are laughably small. That's the point.</p>
+<h2>💡 Why It Works</h2>
+<p>You're optimising for consistency, not performance. A workout you actually do beats the perfect workout you skip. By making the habit so easy it's almost impossible to say no, you remove the activation energy that blocks you.</p>
+<p>The ritual of starting is the habit. Once you start, you almost always continue. The 2-minute version is just the entry point — a gateway habit that leads naturally to the full behaviour.</p>
+<h2>⚡ Application</h2>
+<ul>
+<li>Want to journal? Just write one sentence daily.</li>
+<li>Want to work out? Just show up and do one set.</li>
+<li>Want to study? Just open the textbook to the right page.</li>
+<li>Want to eat better? Just prepare one healthy ingredient.</li>
+</ul>
+<h2>❌ Common Mistakes</h2>
+<ul>
+<li>Treating it as a performance strategy — it's a starting strategy</li>
+<li>Skipping the 2-minute version because "it's not enough" — that defeats the purpose</li>
+<li>Not scaling up once the habit is established — eventually, do more</li>
+</ul>`
+  },
+  {
+    id:11,cat:'Mindset',rank:'S',title:'Stoicism: A Practical Guide for Modern Life',time:'10 min',emoji:'⚖️',
+    desc:'The 2,000-year-old philosophy that still solves modern problems — practically applied.',
+    content:`<h2>🎯 What Is Stoicism?</h2>
+<p>Stoicism is a philosophy founded in Ancient Greece, popularised by Romans like Marcus Aurelius, Epictetus, and Seneca. Its core insight: <strong>you don't control what happens to you, but you always control how you respond</strong>.</p>
+<p>This isn't resignation — it's radical clarity about where to direct your energy. Stoics call this the <strong>dichotomy of control</strong>: separate what's up to you (your thoughts, values, responses) from what isn't (other people, outcomes, events). Obsess over the former. Release the latter.</p>
+<div class="highlight-box">"You have power over your mind, not outside events. Realise this, and you will find strength." — Marcus Aurelius</div>
+<h2>💡 Core Practices</h2>
+<h3>Negative Visualisation (Premeditatio Malorum)</h3>
+<p>Briefly imagine losing what you value — your health, your relationships, your work. Not to be morbid, but to appreciate what you have and prepare for adversity. Seneca: "The man who has anticipated the coming of troubles takes away their power when they arrive."</p>
+<h3>The View From Above</h3>
+<p>Zoom out. See your problem from the perspective of centuries, of the cosmos. Most of what feels urgent is trivial at the scale of a lifetime. Marcus would remind himself he was one emperor among many, in one era among thousands.</p>
+<h3>Daily Reflection</h3>
+<p>Evening review: What did I do well? Where did I fall short? What would I do differently? Journalling as philosophical practice — Marcus's Meditations was his private journal.</p>
+<h2>⚡ Applied Stoicism</h2>
+<ul>
+<li>Before reacting to bad news: pause, ask "is this up to me?"</li>
+<li>Before complaining: ask "what is the Stoic response here?"</li>
+<li>When anxious: identify what you can control, act on it, release the rest</li>
+</ul>`
+  },
+  {
+    id:12,cat:'Mindset',rank:'A',title:'Discipline vs Motivation: What Actually Drives Action',time:'6 min',emoji:'🧱',
+    desc:'Why waiting for motivation is a trap, and how to build the systems that make discipline automatic.',
+    content:`<h2>🎯 The Motivation Myth</h2>
+<p>Most people wait to feel motivated before acting. This is backwards. <strong>Action precedes motivation</strong>, not the other way around. You don't wait to feel like going to the gym — you go, and motivation follows the movement.</p>
+<p>Motivation is an emotion. It's unreliable, context-dependent, and completely absent on the days you need it most. Discipline is a system. It operates independently of how you feel.</p>
+<h2>💡 Building Discipline</h2>
+<h3>Remove decision points</h3>
+<p>Every decision costs mental energy. Discipline is easier when you've pre-committed. "I train at 7am Monday/Wednesday/Friday" is easier than deciding each morning whether to go.</p>
+<h3>Lower the activation energy</h3>
+<p>Prepare everything in advance. Gym bag packed. Meals prepped. Schedule blocked. The more friction between intention and action, the less likely you are to follow through.</p>
+<h3>Use identity, not willpower</h3>
+<p>Willpower depletes. Identity doesn't. "I am someone who keeps their commitments" is more durable than trying to white-knuckle through resistance.</p>
+<h2>⚡ The Action-Motivation Loop</h2>
+<p>Start the action → produce a small result → feel a flicker of motivation → use it to continue. This is why the 2-minute rule works. Motion creates emotion. Waiting for the emotion first is why most goals fail in February.</p>
+<h2>❌ Common Mistakes</h2>
+<ul>
+<li>Treating motivation as a prerequisite rather than a byproduct</li>
+<li>Relying on inspirational content instead of taking action</li>
+<li>Over-planning without executing — another form of avoidance</li>
+</ul>`
+  },
+  {
+    id:13,cat:'Mindset',rank:'A',title:'Dopamine: How to Rewire Your Reward System',time:'8 min',emoji:'🧠',
+    desc:'What dopamine actually does, why modern life breaks it, and how to reset.',
+    content:`<h2>🎯 What Dopamine Actually Does</h2>
+<p>Dopamine is commonly called the "pleasure chemical" — this is a misconception. Dopamine is the <strong>anticipation and motivation chemical</strong>. It drives you toward rewards rather than producing pleasure from them. It's about the pursuit, not the arrival.</p>
+<p>This is why you feel a buzz checking your phone, but the actual content is usually underwhelming. Dopamine was released at the anticipation of something interesting — a like, a message, a hit of novelty.</p>
+<h2>💡 The Modern Dopamine Problem</h2>
+<p>Modern life is saturated with superstimuli: social media, pornography, junk food, video games. These deliver massive dopamine hits repeatedly, causing <strong>downregulation</strong> — your baseline drops, requiring more stimulation to feel normal. Ordinary life (studying, working out, deep conversation) starts to feel unbearable in comparison.</p>
+<div class="highlight-box">Your brain is not broken. It's responding rationally to an abnormally stimulating environment.</div>
+<h2>⚡ Dopamine Reset Protocol</h2>
+<ul>
+<li><strong>Identify your superstimuli</strong> — what are you reaching for mindlessly?</li>
+<li><strong>Remove or severely limit them</strong> for 2-4 weeks</li>
+<li><strong>Fill the gap</strong> with low-dopamine activities: walks, reading, cold showers, exercise</li>
+<li><strong>Notice the baseline rising</strong> — ordinary activities become more rewarding</li>
+</ul>
+<h2>❌ Common Mistakes</h2>
+<ul>
+<li>Going cold turkey on everything simultaneously — too painful, unsustainable</li>
+<li>Replacing one superstimulus with another</li>
+<li>Not addressing the emotional discomfort driving the behaviour</li>
+</ul>`
+  },
+  {
+    id:14,cat:'Sleep',rank:'S',title:'Sleep Optimization: The Complete Protocol',time:'9 min',emoji:'😴',
+    desc:'Why sleep is the most powerful performance tool available — and how to max it out.',
+    content:`<h2>🎯 Why Sleep Is Non-Negotiable</h2>
+<p>Sleep is when your body repairs muscle tissue, consolidates memories, regulates hormones, and clears metabolic waste from the brain. Cutting sleep to train more is like trying to fill a leaking bucket faster — you're working against your own recovery.</p>
+<p>Research by Matthew Walker shows that sleep deprivation causes: 40% reduced learning capacity, 70% drop in NK immune cells after one poor night, dramatic increases in cortisol (muscle-wasting hormone), and severely impaired fat loss even on a controlled diet.</p>
+<h2>💡 The Sleep Architecture</h2>
+<p>Sleep cycles last ~90 minutes. You go through 4-6 cycles per night. Early cycles contain more deep sleep (physical repair, growth hormone release). Later cycles contain more REM (memory consolidation, emotional processing). <strong>Both are essential — you can't choose one.</strong></p>
+<h2>⚡ The Optimization Protocol</h2>
+<ul>
+<li><strong>Consistent sleep and wake times</strong> — even on weekends. This is the single most important variable.</li>
+<li><strong>Dark, cool room</strong> — 18°C (65°F) is optimal. Core body temperature must drop to initiate sleep.</li>
+<li><strong>No screens 30-60 min before bed</strong> — blue light suppresses melatonin by up to 3 hours.</li>
+<li><strong>No caffeine after 2pm</strong> — caffeine has a 5-7 hour half-life.</li>
+<li><strong>Get morning sunlight</strong> — 10-20 minutes within an hour of waking sets your circadian rhythm.</li>
+</ul>
+<h2>❌ Sleep Destroyers</h2>
+<ul>
+<li>Alcohol — suppresses REM, fragments sleep in second half of night</li>
+<li>Training too late — core temp elevated for 4+ hours post-exercise</li>
+<li>Irregular schedule — shifts circadian rhythm, reduces deep sleep</li>
+<li>Large late meals — digestion competes with sleep processes</li>
+</ul>`
+  },
+  {
+    id:15,cat:'Sleep',rank:'A',title:'Napping: The Science of Strategic Rest',time:'5 min',emoji:'💤',
+    desc:'How to nap effectively without ruining your night sleep.',
+    content:`<h2>🎯 Napping Is Legitimate</h2>
+<p>Many high-performing cultures incorporate napping — the Mediterranean siesta, NASA pilots, elite athletes. A well-timed nap can restore alertness, boost learning, and improve mood without disturbing night sleep.</p>
+<h2>💡 Nap Types and Their Uses</h2>
+<h3>Power Nap (10-20 minutes)</h3>
+<p>The most practical nap. You stay in light sleep (Stage 1-2), wake refreshed with no grogginess. Ideal during afternoon energy dip (1-3pm). Can improve alertness for 2-3 hours.</p>
+<h3>Full Cycle Nap (90 minutes)</h3>
+<p>Completes a full sleep cycle including REM. Best for creative work and memory consolidation. Requires planning and a full 90 minutes undisturbed.</p>
+<h3>The Nappuccino</h3>
+<p>Drink a coffee immediately before a 20-minute nap. Caffeine takes 20-30 minutes to enter bloodstream. You wake exactly when it kicks in — alert from both the nap AND the coffee.</p>
+<h2>⚡ Napping Rules</h2>
+<ul>
+<li>Nap before 3pm to protect night sleep</li>
+<li>Set an alarm — sleeping too long causes grogginess (sleep inertia)</li>
+<li>Dark, quiet environment if possible</li>
+<li>If you struggle to fall asleep at night, skip naps and build sleep pressure</li>
+</ul>`
+  },
+  {
+    id:16,cat:'Cardio',rank:'A',title:'Zone 2 Cardio: The Foundation of Fitness',time:'8 min',emoji:'🏃',
+    desc:'Why slow, steady cardio might be the most important training you\'re skipping.',
+    content:`<h2>🎯 What Is Zone 2?</h2>
+<p>Zone 2 is low-intensity cardio performed at roughly <strong>60-70% of maximum heart rate</strong> — a pace where you can hold a full conversation but couldn't sing a song. It feels almost too easy if you're used to intense training.</p>
+<p>This zone primarily burns fat as fuel and trains your <strong>aerobic base</strong> — the mitochondrial density and cardiovascular efficiency that underpins all athletic performance.</p>
+<h2>💡 Why It Matters</h2>
+<p>Dr. Peter Attia and endurance coaches argue Zone 2 is the most neglected training modality for general health. Benefits include:</p>
+<ul>
+<li>Dramatically increased mitochondrial density (more energy production capacity)</li>
+<li>Improved fat oxidation — better at burning fat at rest and during exercise</li>
+<li>Reduced resting heart rate and improved cardiac output</li>
+<li>Lower inflammation and improved metabolic health markers</li>
+<li>Better recovery between hard training sessions</li>
+</ul>
+<h2>⚡ How to Implement It</h2>
+<p>Target: <strong>150-180 minutes per week</strong> of Zone 2. Ideally split across 3-4 sessions of 45-60 minutes each. Tools: brisk walking, cycling, rowing, easy jogging.</p>
+<p>Use the talk test. If you're gasping, you're too hard. If you could belt out a song, too easy. Conversational pace.</p>
+<h2>❌ Common Mistakes</h2>
+<ul>
+<li>Going too hard — most cardio is done in Zone 3 (moderate intensity) which is the worst zone for adaptation</li>
+<li>Not doing enough — 20 minutes twice a week won't move the needle</li>
+<li>Thinking it replaces high-intensity — you need both</li>
+</ul>`
+  },
+  {
+    id:17,cat:'Cardio',rank:'B',title:'VO2 Max: What It Is and How to Improve It',time:'7 min',emoji:'🫀',
+    desc:'The single best predictor of long-term health — and how to raise it.',
+    content:`<h2>🎯 What Is VO2 Max?</h2>
+<p>VO2 max is the maximum amount of oxygen your body can use during intense exercise. It's measured in ml of O2 per kg of bodyweight per minute. It is <strong>the strongest predictor of all-cause mortality</strong> — more predictive than smoking, diabetes, or cardiovascular disease status.</p>
+<h2>💡 Why It Predicts Longevity</h2>
+<p>Peter Attia's research shows that people in the top 25% of VO2 max for their age have a 5x lower mortality risk than those in the bottom 25%. Moving from "low" to "below average" fitness reduces mortality risk more than quitting smoking.</p>
+<h2>⚡ How to Improve VO2 Max</h2>
+<h3>Norwegian 4x4 Protocol</h3>
+<p>4 intervals of 4 minutes at 90-95% max heart rate, with 3-minute recovery between. Do this 2x/week. This is the most evidence-backed VO2 max protocol in existence.</p>
+<h3>Long Zone 2 Sessions</h3>
+<p>Build your aerobic base. Higher base fitness = higher VO2 max ceiling.</p>
+<h3>Consistency Over Years</h3>
+<p>VO2 max improvements are slow. Expect 5-10% improvement over 3-6 months of consistent training. The payoff compounds over decades.</p>
+<h2>❌ Common Mistakes</h2>
+<ul>
+<li>Only doing Zone 2 without high-intensity work — you need both</li>
+<li>Expecting fast results — VO2 max adaptation takes months</li>
+<li>Ignoring it entirely — it's one of the most valuable health investments you can make</li>
+</ul>`
+  },
+  {
+    id:18,cat:'Productivity',rank:'S',title:'Deep Work: The Skill That Separates Performers',time:'9 min',emoji:'🎯',
+    desc:'Cal Newport\'s framework for doing your best work in a distracted world.',
+    content:`<h2>🎯 What Is Deep Work?</h2>
+<p>Cal Newport defines deep work as <strong>"professional activity performed in a state of distraction-free concentration that pushes your cognitive capabilities to their limit."</strong> It produces new value, improves skill, and is hard to replicate.</p>
+<p>Contrast this with shallow work: email, meetings, administrative tasks — cognitively undemanding, often performed while distracted, easily replicated. The knowledge economy rewards deep work but conditions you toward shallow work through constant connectivity.</p>
+<h2>💡 Why Deep Work Is Rare and Valuable</h2>
+<p>Two trends make it increasingly valuable and increasingly rare simultaneously. Rare because open-plan offices, smartphones, and always-on communication culture systematically fragment attention. Valuable because complex cognitive work — learning, creating, problem-solving — requires sustained concentration that most people can no longer access.</p>
+<h2>⚡ How to Do It</h2>
+<h3>Choose a philosophy</h3>
+<ul>
+<li><strong>Monastic</strong>: eliminate almost all shallow work (rare, for pure knowledge workers)</li>
+<li><strong>Bimodal</strong>: designate extended periods for deep work (whole days, weeks)</li>
+<li><strong>Rhythmic</strong>: daily deep work sessions at consistent times</li>
+<li><strong>Journalistic</strong>: fit deep work in wherever you can (requires practice)</li>
+</ul>
+<h3>Practical implementation</h3>
+<ul>
+<li>Time-block your calendar — schedule deep work like a meeting</li>
+<li>Phone in another room during deep sessions</li>
+<li>Start with 45-90 minute blocks; attention is a muscle, it trains</li>
+<li>Define the exact task before you start — vague work defaults to distraction</li>
+</ul>
+<h2>❌ Common Mistakes</h2>
+<ul>
+<li>Checking email "quickly" during deep work — even brief interruptions reset concentration</li>
+<li>Attempting deep work without a clear outcome — you'll drift to shallow tasks</li>
+<li>Not protecting the time — meetings will fill every open slot</li>
+</ul>`
+  },
+  {
+    id:19,cat:'Recovery',rank:'A',title:'Active Recovery: How to Recover Faster',time:'6 min',emoji:'🧘',
+    desc:'Why rest days don\'t mean doing nothing, and how active recovery accelerates adaptation.',
+    content:`<h2>🎯 Active vs Passive Recovery</h2>
+<p>Passive recovery is complete rest. Active recovery is low-intensity movement designed to accelerate the recovery process. Both have a place — but strategic active recovery can significantly reduce muscle soreness and speed return to full training capacity.</p>
+<h2>💡 How Active Recovery Works</h2>
+<p>Light movement increases blood flow to damaged muscle tissue, delivering nutrients and clearing metabolic waste products like lactate. It also maintains neurological patterns and prevents stiffness without adding significant training stress.</p>
+<h2>⚡ Active Recovery Protocols</h2>
+<ul>
+<li><strong>Easy walking</strong> — 20-40 minutes, the safest and most effective option</li>
+<li><strong>Swimming</strong> — full-body, low-impact, excellent for joint health</li>
+<li><strong>Mobility work</strong> — dynamic stretching, yoga, foam rolling</li>
+<li><strong>Zone 2 cycling</strong> — 20-30 minutes, heart rate stays under 120bpm</li>
+</ul>
+<h2>⚡ Recovery Stack</h2>
+<ul>
+<li>Sleep 8-9 hours on training days</li>
+<li>Eat 1.6-2.2g/kg protein to support muscle repair</li>
+<li>Hydrate — 2.5-3.5L water daily, more around training</li>
+<li>Manage stress — cortisol directly impairs recovery</li>
+<li>Cold exposure (10-15 min at 10-15°C) may reduce inflammation and speed recovery</li>
+</ul>
+<h2>❌ Common Mistakes</h2>
+<ul>
+<li>Treating rest days as cheat days — nutrition is still critical</li>
+<li>Training at high intensity "just a little" — defeats the purpose</li>
+<li>Skipping sleep to train more — sleep is the superior recovery tool</li>
+</ul>`
+  },
+  {
+    id:20,cat:'Productivity',rank:'A',title:'Time Blocking: Own Your Day',time:'6 min',emoji:'📅',
+    desc:'How to structure your day so your priorities always get done first.',
+    content:`<h2>🎯 The Problem With Task Lists</h2>
+<p>Todo lists tell you what to do. They don't tell you when. The result: important tasks get continuously deferred for whatever feels urgent in the moment. Your list grows. Your most important work never gets done.</p>
+<p><strong>Time blocking</strong> assigns every task a specific time slot in your calendar. If it's on the calendar, it happens. If it's not, it doesn't.</p>
+<h2>💡 The System</h2>
+<h3>Step 1: Weekly plan (Sunday, 20 minutes)</h3>
+<p>Look at the week ahead. Identify your 3 most important outcomes for the week. Block time for them first — treat these like unmovable meetings with your future self.</p>
+<h3>Step 2: Daily time blocks</h3>
+<p>Divide your day into blocks. Morning: deep work (cognitive peak). Afternoon: meetings, shallow work, email. Evening: review and plan tomorrow. Never let meetings invade your morning deep work block.</p>
+<h3>Step 3: Protect the blocks</h3>
+<p>When someone asks for your time during a blocked period: "I have something on then — can we do [alternative time]?" You don't have to explain what the "something" is.</p>
+<h2>⚡ Tools</h2>
+<ul>
+<li>Google Calendar (free, visual, easy to see blocked time)</li>
+<li>Paper planner — some people think more clearly with pen and paper</li>
+<li>Notion or Obsidian for weekly planning with daily notes</li>
+</ul>
+<h2>❌ Common Mistakes</h2>
+<ul>
+<li>Making blocks too rigid — leave buffer between blocks for overruns</li>
+<li>Not blocking shallow work — it'll creep into deep work time if unscheduled</li>
+<li>Abandoning the system after one disrupted day — revise and restart</li>
+</ul>`
+  },
+  {
+    id:21,cat:'Recovery',rank:'B',title:'Cold Exposure: Evidence vs Hype',time:'7 min',emoji:'🧊',
+    desc:'What cold showers and ice baths actually do — separating science from social media claims.',
+    content:`<h2>🎯 What Cold Exposure Actually Does</h2>
+<p>Cold exposure (cold showers, ice baths, cold plunges) has legitimate physiological effects. But social media has oversold it dramatically. Here's what the evidence actually shows.</p>
+<h2>💡 What's Real</h2>
+<ul>
+<li><strong>Norepinephrine release</strong> — cold water immersion increases norepinephrine by up to 300%, producing alertness, focus, and elevated mood lasting hours</li>
+<li><strong>Reduced muscle soreness</strong> — cold after training reduces DOMS, though it may blunt some hypertrophy adaptations if used immediately post-workout</li>
+<li><strong>Mental resilience</strong> — voluntarily doing something uncomfortable regularly trains the mind to tolerate discomfort. This transfers broadly.</li>
+<li><strong>Improved mood</strong> — consistent evidence across multiple studies</li>
+</ul>
+<h2>⚡ Protocol</h2>
+<ul>
+<li><strong>Cold shower:</strong> End shower with 1-3 minutes of cold. Practical, daily, effective for the mental and mood benefits.</li>
+<li><strong>Ice bath:</strong> 10-15 minutes at 10-15°C. For recovery post-competition or particularly brutal sessions.</li>
+<li><strong>Timing:</strong> Morning cold exposure is best for the alertness benefits. Avoid immediately after strength training if hypertrophy is the goal.</li>
+</ul>
+<h2>❌ What's Overhyped</h2>
+<ul>
+<li>"Activating brown fat" for fat loss — the effect is real but tiny and not meaningful for body composition</li>
+<li>Testosterone increase — very small, short-lived, not practically significant</li>
+<li>Cold as a substitute for sleep — it isn't. Nothing is.</li>
+</ul>`
+  }
+];
+
+const PATHS_DATA = [
+  {n:'01',title:'Beginner Lifter',desc:'Everything you need to go from zero to training confidently. Covers fundamentals of progressive overload, muscle groups, training splits, and nutrition basics.',rank:'B',modules:['Progressive Overload',,'Hypertrophy Science','Training Week Structure','Protein Needs','Caloric Basics','Habit Loop','Identity Change'],time:'2 hrs'},
+  {n:'02',title:'Cut & Shred',desc:'The complete fat loss system. Caloric deficit, protein preservation, training during a cut, and maintaining discipline.',rank:'A',modules:['Caloric Deficit','Protein Needs','Intermittent Fasting','Deloading','Discipline vs Motivation','Active Recovery'],time:'1.5 hrs'},
+  {n:'03',title:'Bulk Intelligently',desc:'How to build muscle without getting fat. Surplus sizing, training volume, and tracking progress.',rank:'A',modules:['Hypertrophy Science','Progressive Overload','Protein Needs','Creatine Guide','Training Structure','Sleep Optimization'],time:'1.8 hrs'},
+  {n:'04',title:'Habit OS',desc:'Build an unbreakable system of habits. From atomic habits to identity, streaks, and discipline.',rank:'S',modules:['Habit Loop','Identity Change','2-Minute Rule','Discipline vs Motivation','Dopamine Reset','Deep Work','Time Blocking'],time:'1.2 hrs'},
+  {n:'05',title:'Peak Performance',desc:'The complete human performance stack — training, nutrition, sleep, recovery, and mindset all optimised together.',rank:'S',modules:['Progressive Overload','Hypertrophy','Protein','Sleep Optimization','Zone 2 Cardio','VO2 Max','Deep Work','Stoicism','Dopamine','Active Recovery'],time:'3 hrs'},
+  {n:'06',title:'Sleep Mastery',desc:'Fix your sleep from the ground up. Protocols, chronobiology, and why sleep is your most powerful performance tool.',rank:'A',modules:['Sleep Optimization','Napping Science','Dopamine Reset','Active Recovery'],time:'1 hr'}
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let currentUser = null;
+let authMode = 'login';
+let currentArticleId = null;
+let currentFilter = 'All';
+let chatSessions = [];
+let currentSessionId = null;
+let isGenerating = false;
+let userData = { completedArticles:[], skills:[], sessions:[], notes:'', streak:0 };
+
+// ============================================================
+// AUTH STATE
+// ============================================================
+onAuthStateChanged(auth, async (user) => {
+  currentUser = user;
+  if (user) {
+    document.getElementById('userBtn').textContent = user.email.split('@')[0];
+    document.getElementById('userBtn').classList.add('logged-in');
+    document.getElementById('userBtn').onclick = () => { if(confirm('Sign out?')) signOut(auth); };
+    await loadUserData();
+    renderDiary();
+  } else {
+    document.getElementById('userBtn').textContent = 'Sign In';
+    document.getElementById('userBtn').classList.remove('logged-in');
+    document.getElementById('userBtn').onclick = openAuth;
+  }
+});
+
+// ============================================================
+// FIREBASE HELPERS
+// ============================================================
+async function loadUserData() {
+  if (!currentUser) return;
+  try {
+    const d = await getDoc(doc(db, 'users', currentUser.uid));
+    if (d.exists()) userData = { ...userData, ...d.data() };
+    // load sessions
+    const sq = query(collection(db, 'sessions'), where('uid','==',currentUser.uid), orderBy('createdAt','desc'));
+    const ss = await getDocs(sq);
+    chatSessions = ss.docs.map(d => ({id:d.id,...d.data()}));
+    renderSessionList();
+  } catch(e) { console.log('Load error',e); }
+}
+
+async function saveUserData() {
+  if (!currentUser) return;
+  try { await setDoc(doc(db,'users',currentUser.uid), userData, {merge:true}); } catch(e) {}
+}
+
+async function saveSession(title, messages, skills) {
+  if (!currentUser) return null;
+  try {
+    const ref = await addDoc(collection(db,'sessions'), {
+      uid: currentUser.uid, title, messages, skills, createdAt: serverTimestamp()
+    });
+    return ref.id;
+  } catch(e) { return null; }
+}
+
+// ============================================================
+// AUTH
+// ============================================================
+window.openAuth = () => { document.getElementById('authModal').classList.add('open'); };
+window.closeAuth = () => { document.getElementById('authModal').classList.remove('open'); };
+window.switchAuthTab = (mode) => {
+  authMode = mode;
+  document.querySelectorAll('.modal-tab').forEach((t,i) => t.classList.toggle('active', (i===0&&mode==='login')||(i===1&&mode==='signup')));
+  document.getElementById('authBtn').textContent = mode==='login'?'ENTER':'CREATE ACCOUNT';
+  document.getElementById('authErr').style.display='none';
+};
+window.doAuth = async () => {
+  const email = document.getElementById('authEmail').value.trim();
+  const pass = document.getElementById('authPassword').value;
+  const errEl = document.getElementById('authErr');
+  errEl.style.display='none';
+  if (!email||!pass) { errEl.textContent='Fill in all fields.'; errEl.style.display='block'; return; }
+  try {
+    if (authMode==='login') await signInWithEmailAndPassword(auth,email,pass);
+    else await createUserWithEmailAndPassword(auth,email,pass);
+    closeAuth();
+    showToast('Welcome to ARISE ⚔️');
+  } catch(e) {
+    errEl.textContent = e.code==='auth/wrong-password'?'Wrong password.':e.code==='auth/user-not-found'?'No account found.':e.code==='auth/email-already-in-use'?'Email already registered.':'Error: '+e.message;
+    errEl.style.display='block';
+  }
+};
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+window.showPage = (name) => {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(name+'Page').classList.add('active');
+  const tabs = ['home','library','learn','diary','paths'];
+  const idx = tabs.indexOf(name);
+  if (idx>=0) document.querySelectorAll('.nav-tab')[idx].classList.add('active');
+  if (name==='library') renderLibrary(currentFilter);
+  if (name==='diary') renderDiary();
+  if (name==='paths') renderPaths();
+  if (name==='learn') renderSessionList();
+  window.scrollTo(0,0);
+};
+
+window.filterLib = (cat) => {
+  currentFilter = cat;
+  showPage('library');
+};
+
+// ============================================================
+// LIBRARY
+// ============================================================
+function renderLibrary(filter) {
+  document.querySelectorAll('.lib-filter').forEach(b => b.classList.toggle('active', b.textContent===filter));
+  const articles = filter==='All' ? ARTICLES : ARTICLES.filter(a=>a.cat===filter);
+  const grid = document.getElementById('libGrid');
+  if (!articles.length) { grid.innerHTML='<div class="loading">No guides in this category yet.</div>'; return; }
+  grid.innerHTML = articles.map(a => `
+    <div class="art-card" onclick="openArticle(${a.id})">
+      <div class="art-top"><span class="art-cat">${a.cat}</span><span class="rank-badge r${a.rank.toLowerCase()}">${a.rank}</span></div>
+      <div class="art-title">${a.emoji} ${a.title}</div>
+      <div class="art-desc">${a.desc}</div>
+      <div class="art-footer"><span class="art-time">${a.time}</span><button class="read-btn">Read →</button></div>
+    </div>`).join('');
+}
+
+window.openArticle = (id) => {
+  const a = ARTICLES.find(x=>x.id===id);
+  if (!a) return;
+  currentArticleId = id;
+  const done = currentUser && userData.completedArticles?.includes(id);
+  document.getElementById('articleContent').innerHTML = `
+    <div class="art-header">
+      <div class="art-header-meta">
+        <span class="rank-badge r${a.rank.toLowerCase()}" style="position:static">${a.rank}-Rank</span>
+        <span class="art-cat">${a.cat}</span>
+        <span style="font-size:10px;color:var(--muted)">· ${a.time}</span>
+      </div>
+      <h1>${a.emoji} ${a.title}</h1>
+      <p class="art-header-sub">${a.desc}</p>
+    </div>
+    <div class="art-content">${a.content}</div>
+    <button class="complete-btn ${done?'done':''}" id="completeBtn" onclick="markComplete(${id})">
+      ${done?'✓ Completed':'Mark as Complete'}
+    </button>`;
+  showPage('article');
+};
+
+window.markComplete = async (id) => {
+  if (!currentUser) { showToast('Sign in to track progress'); openAuth(); return; }
+  if (!userData.completedArticles) userData.completedArticles = [];
+  if (!userData.completedArticles.includes(id)) {
+    userData.completedArticles.push(id);
+    const a = ARTICLES.find(x=>x.id===id);
+    if (!userData.skills) userData.skills=[];
+    const existing = userData.skills.find(s=>s.name===a.cat);
+    if (existing) existing.count=(existing.count||0)+1;
+    else userData.skills.push({name:a.cat,domain:a.cat,count:1,rank:'E'});
+    await saveUserData();
+    document.getElementById('completeBtn').textContent='✓ Completed';
+    document.getElementById('completeBtn').classList.add('done');
+    showToast('Guide complete! +XP ⚔️');
+    renderDiary();
+  }
+};
+
+// ============================================================
+// SEARCH
+// ============================================================
+window.doSearch = () => {
+  const q = document.getElementById('heroSearch').value.trim().toLowerCase();
+  if (!q) return;
+  const match = ARTICLES.find(a => a.title.toLowerCase().includes(q)||a.desc.toLowerCase().includes(q)||a.cat.toLowerCase().includes(q));
+  if (match) openArticle(match.id);
+  else { currentFilter='All'; showPage('library'); showToast('Showing all guides — no exact match'); }
+};
+
+// ============================================================
+// LEARN — GEMINI AI TUTOR
+// ============================================================
+window.quickLearn = (topic) => {
+  showPage('learn');
+  setTimeout(() => {
+    document.getElementById('chatInput').value = topic;
+    sendMessage();
+  }, 100);
+};
+
+window.newChat = () => {
+  currentSessionId = null;
+  document.getElementById('messages').innerHTML = `
+    <div class="learn-hint">
+      <h3>What do you want to learn?</h3>
+      <p>Ask me anything — fitness, nutrition, habits, science, philosophy, business, history. I'll teach it with depth and clarity.</p>
+      <div class="hint-topics">
+        <div class="hint-topic" onclick="quickLearn('How does hypertrophy actually work?')">How does hypertrophy work?</div>
+        <div class="hint-topic" onclick="quickLearn('Explain creatine')">Explain creatine</div>
+        <div class="hint-topic" onclick="quickLearn('Teach me stoicism')">Teach me stoicism</div>
+        <div class="hint-topic" onclick="quickLearn('How does dopamine work?')">Dopamine explained</div>
+      </div>
+    </div>`;
+  document.querySelectorAll('.session-item').forEach(s=>s.classList.remove('active'));
+};
+
+window.autoResize = (el) => {
+  el.style.height='auto';
+  el.style.height=Math.min(el.scrollHeight,100)+'px';
+};
+
+window.sendMessage = async () => {
+  if (isGenerating) return;
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value=''; input.style.height='auto';
+
+  // Remove hint
+  const hint = document.querySelector('.learn-hint');
+  if (hint) hint.remove();
+
+  addMessage('user', msg);
+  isGenerating = true;
+  document.getElementById('sendBtn').disabled = true;
+
+  // Typing indicator
+  const typingId = 'typing_'+Date.now();
+  document.getElementById('messages').insertAdjacentHTML('beforeend',
+    `<div class="msg ai" id="${typingId}"><div class="msg-avatar">A</div><div class="msg-bubble"><div class="typing"><span></span><span></span><span></span></div></div></div>`);
+  scrollChat();
+
+  try {
+    const systemPrompt = `You are ARISE, a world-class teacher and personal mentor. The user wants to learn about any topic deeply.
+
+Structure EVERY response exactly like this (use these exact emoji headers):
+🎯 **Core Concept**
+(2-3 clear sentences explaining the fundamental idea)
+
+💡 **Why It Matters**
+(Real-world relevance and impact)
+
+⚡ **How To Apply It**
+(3-5 concrete, actionable steps)
+
+❌ **Common Mistakes**
+(What most people get wrong)
+
+📚 **Go Deeper**
+(3 bullet points of what to study next, as specific as possible)
+
+Then on a new line, write exactly: SUGGESTIONS: [suggestion1] | [suggestion2] | [suggestion3]
+These 3 suggestions should be the most natural follow-up topics.
+
+Be direct, engaging, and treat the user as an intelligent adult who wants depth. Use analogies. Be specific, not vague.`;
+
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_KEY}`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        contents: [{parts:[{text: systemPrompt+'\n\nUser question: '+msg}]}],
+        generationConfig: {temperature:0.7, maxOutputTokens:1200}
+      })
+    });
+
+    const data = await response.json();
+    document.getElementById(typingId)?.remove();
+
+    if (data.candidates?.[0]?.content?.parts?.[0]?.text) {
+      let text = data.candidates[0].content.parts[0].text;
+      let suggestions = [];
+
+      // Extract suggestions
+      const sugMatch = text.match(/SUGGESTIONS:(.*?)$/m);
+      if (sugMatch) {
+        suggestions = sugMatch[1].split('|').map(s=>s.trim().replace(/[\[\]]/g,''));
+        text = text.replace(/SUGGESTIONS:.*$/m,'').trim();
+      }
+
+      // Format text
+      const formatted = formatAIText(text);
+      const sugHtml = suggestions.length ? `<div class="suggestions">${suggestions.map(s=>`<button class="suggest-btn" onclick="quickLearn('${s.replace(/'/g,"\\'")}')">→ ${s}</button>`).join('')}</div>` : '';
+
+      addMessage('ai', formatted + sugHtml, true);
+
+      // Save session
+      if (currentUser) {
+        const skills = extractSkills(msg + ' ' + text);
+        if (!currentSessionId) {
+          const title = msg.length > 50 ? msg.substring(0,50)+'...' : msg;
+          currentSessionId = await saveSession(title, [{role:'user',content:msg},{role:'ai',content:text}], skills);
+          if (!userData.skills) userData.skills=[];
+          skills.forEach(sk => {
+            const ex = userData.skills.find(s=>s.name.toLowerCase()===sk.toLowerCase());
+            if (ex) ex.sessions=(ex.sessions||0)+1;
+            else userData.skills.push({name:sk,domain:'Other',count:0,sessions:1,rank:'B'});
+          });
+          if (!userData.sessions) userData.sessions=0;
+          userData.sessions = (userData.sessions||0)+1;
+          await saveUserData();
+          await loadUserData();
+          renderSessionList();
+        }
+      }
+    } else {
+      document.getElementById(typingId)?.remove();
+      addMessage('ai','<p>Sorry, I couldn\'t generate a response. Check your Gemini API key.</p>',true);
+    }
+  } catch(e) {
+    document.getElementById(typingId)?.remove();
+    addMessage('ai',`<p>Error connecting to Gemini: ${e.message}. Check your API key.</p>`,true);
+  }
+
+  isGenerating = false;
+  document.getElementById('sendBtn').disabled = false;
+  scrollChat();
+};
+
+function addMessage(role, content, isHtml=false) {
+  const msgs = document.getElementById('messages');
+  const div = document.createElement('div');
+  div.className = `msg ${role}`;
+  const avatar = role==='ai' ? '<div class="msg-avatar">A</div>' : '<div class="msg-avatar">👤</div>';
+  const bubble = `<div class="msg-bubble">${isHtml?content:`<p>${content}</p>`}</div>`;
+  div.innerHTML = role==='ai' ? avatar+bubble : bubble+avatar;
+  msgs.appendChild(div);
+  scrollChat();
+}
+
+function scrollChat() {
+  const msgs = document.getElementById('messages');
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function formatAIText(text) {
+  return text
+    .replace(/🎯\s?\*?\*?Core Concept\*?\*?/g,'<h3>🎯 Core Concept</h3>')
+    .replace(/💡\s?\*?\*?Why It Matters\*?\*?/g,'<h3>💡 Why It Matters</h3>')
+    .replace(/⚡\s?\*?\*?How To Apply It\*?\*?/g,'<h3>⚡ How To Apply It</h3>')
+    .replace(/❌\s?\*?\*?Common Mistakes\*?\*?/g,'<h3>❌ Common Mistakes</h3>')
+    .replace(/📚\s?\*?\*?Go Deeper\*?\*?/g,'<h3>📚 Go Deeper</h3>')
+    .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+    .replace(/^- (.+)$/gm,'<li>$1</li>')
+    .replace(/(<li>.*<\/li>)/gs,'<ul>$1</ul>')
+    .replace(/\n\n/g,'</p><p>')
+    .replace(/^(?!<[hul])/gm,'')
+    .replace(/<p><\/p>/g,'');
+}
+
+function extractSkills(text) {
+  const keywords = ['hypertrophy','protein','creatine','sleep','cardio','stoicism','dopamine','habits','mindset','nutrition','strength','recovery','productivity','fasting','overload','vo2','zone 2','deep work','discipline'];
+  return keywords.filter(k => text.toLowerCase().includes(k)).slice(0,4).map(k=>k.charAt(0).toUpperCase()+k.slice(1));
+}
+
+function renderSessionList() {
+  const list = document.getElementById('sessionList');
+  if (!chatSessions.length) { list.innerHTML='<div style="padding:16px;font-size:11px;color:var(--muted);text-align:center">No sessions yet</div>'; return; }
+  list.innerHTML = chatSessions.map(s=>`
+    <div class="session-item ${s.id===currentSessionId?'active':''}" onclick="loadSession('${s.id}')">
+      <div class="session-title">${s.title||'Session'}</div>
+      <div class="session-date">${s.createdAt?.toDate?.()?.toLocaleDateString()||'Recent'}</div>
+    </div>`).join('');
+}
+
+window.loadSession = (id) => {
+  const s = chatSessions.find(x=>x.id===id);
+  if (!s) return;
+  currentSessionId = id;
+  const msgs = document.getElementById('messages');
+  msgs.innerHTML='';
+  (s.messages||[]).forEach(m => addMessage(m.role, m.role==='ai'?formatAIText(m.content):m.content, m.role==='ai'));
+  renderSessionList();
+};
+
+// ============================================================
+// DIARY
+// ============================================================
+function renderDiary() {
+  const completed = userData.completedArticles||[];
+  const skills = userData.skills||[];
+  const sessions = userData.sessions||0;
+  const streak = userData.streak||0;
+
+  document.getElementById('dGuides').textContent = completed.length;
+  document.getElementById('dSessions').textContent = sessions;
+  document.getElementById('dSkills').textContent = skills.length;
+  document.getElementById('dStreak').textContent = streak;
+
+  // Rank calculation
+  const total = completed.length + sessions*2 + skills.length;
+  let rank='E', label='Initiate';
+  if(total>=100){rank='S';label='Shadow Monarch';}
+  else if(total>=60){rank='A';label='Elite Hunter';}
+  else if(total>=30){rank='B';label='Advanced Hunter';}
+  else if(total>=15){rank='C';label='Hunter';}
+  else if(total>=5){rank='D';label='Apprentice';}
+  document.getElementById('userRank').textContent=rank;
+  document.getElementById('rankLabel').textContent=label;
+
+  // Skill grid
+  const sg = document.getElementById('skillGrid');
+  if (!skills.length) {
+    sg.innerHTML='<div class="empty-state"><p>No skills yet. Read guides and use the AI tutor to build your skill tree.</p></div>';
+  } else {
+    const rankColors = {'S':'rs','A':'ra','B':'rb','C':'rc','E':'rc'};
+    sg.innerHTML = skills.map(s=>{
+      const r = s.sessions>=5?'A':s.sessions>=2?'B':'C';
+      const pct = Math.min(100,(s.count||0)*20+(s.sessions||0)*15);
+      return `<div class="skill-card">
+        <span class="rank-badge ${rankColors[r]||'rc'}" style="position:absolute;top:10px;right:10px">${r}</span>
+        <div class="skill-name">${s.name}</div>
+        <div class="skill-domain">${s.domain||s.name}</div>
+        <div class="skill-progress"><div class="skill-progress-fill" style="width:${pct}%"></div></div>
+      </div>`;
+    }).join('');
+  }
+
+  // Completed list
+  const cl = document.getElementById('completedList');
+  if (!completed.length) {
+    cl.innerHTML='<div class="empty-state"><p>No completed guides yet. Start reading!</p></div>';
+  } else {
+    cl.innerHTML = completed.map(id=>{
+      const a = ARTICLES.find(x=>x.id===id);
+      return a?`<div class="completed-item">
+        <div><div class="completed-title">${a.emoji} ${a.title}</div><div class="completed-cat">${a.cat}</div></div>
+        <div class="completed-date">${a.time}</div>
+      </div>`:'';
+    }).filter(Boolean).join('');
+  }
+
+  // Session cards
+  const sc = document.getElementById('sessionCards');
+  if (!chatSessions.length) {
+    sc.innerHTML='<div class="empty-state"><p>No AI sessions yet. Go to Learn and ask something!</p></div>';
+  } else {
+    sc.innerHTML = chatSessions.map(s=>`
+      <div class="session-card" onclick="showPage('learn');loadSession('${s.id}')">
+        <div class="session-card-title">${s.title||'Session'}</div>
+        <div class="session-card-date">${s.createdAt?.toDate?.()?.toLocaleDateString()||'Recent'}</div>
+        <div class="session-tags">${(s.skills||[]).map(sk=>`<span class="session-tag">${sk}</span>`).join('')}</div>
+      </div>`).join('');
+  }
+
+  // Notes
+  document.getElementById('notesArea').value = userData.notes||'';
+}
+
+window.switchDiaryTab = (tab) => {
+  document.querySelectorAll('.diary-tab').forEach((t,i)=>t.classList.toggle('active',['skills','completed','sessions','notes'][i]===tab));
+  document.querySelectorAll('.diary-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById(tab+'Panel').classList.add('active');
+};
+
+window.saveNotes = async () => {
+  if (!currentUser) { showToast('Sign in to save notes'); openAuth(); return; }
+  userData.notes = document.getElementById('notesArea').value;
+  await saveUserData();
+  showToast('Notes saved ✓');
+};
+
+// ============================================================
+// PATHS
+// ============================================================
+function renderPaths() {
+  document.getElementById('pathsGrid').innerHTML = PATHS_DATA.map(p=>`
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:22px;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='rgba(201,168,76,.4)'" onmouseout="this.style.borderColor='var(--border)'">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+        <div class="path-n">${p.n}</div>
+        <span class="rank-badge r${p.rank.toLowerCase()}">${p.rank}</span>
+      </div>
+      <div style="font-family:'Cinzel',serif;font-size:14px;font-weight:600;margin-bottom:8px">${p.title}</div>
+      <div style="font-size:12px;color:var(--muted2);line-height:1.6;margin-bottom:14px;font-weight:300">${p.desc}</div>
+      <div style="font-size:10px;color:var(--muted);margin-bottom:12px">${p.modules.filter(Boolean).length} modules · ${p.time}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">${p.modules.filter(Boolean).map(m=>`<span style="background:var(--glow);border:1px solid var(--border);border-radius:10px;font-size:9px;padding:2px 8px;color:var(--muted2)">${m}</span>`).join('')}</div>
+    </div>`).join('');
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+window.showToast = (msg) => {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+};
+
+// ============================================================
+// INIT
+// ============================================================
+renderLibrary('All');
+
+</script>
+</body>
+</html>
